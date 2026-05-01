@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0A1628;
+  --navy-card: #0D1E35;
+  --cream: #F7F5F0;
+  --green: #00D084;
+  --muted: #5A7399;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0A1628;
+    color: #F7F5F0;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(0, 208, 132, 0.3);
+    color: #F7F5F0;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-content mx-auto px-6 md:px-10 py-24 md:py-32;
+    color: rgba(247, 245, 240, 1);
+    line-height: 24px;
+  }
+
+  .eyebrow {
+    @apply font-mono text-green text-2xs tracking-[0.2em] uppercase mb-4 block;
+  }
+
+  .h1 {
+    @apply text-cream font-sans font-bold leading-[1.02] tracking-[-0.04em];
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+  }
+
+  .h2 {
+    @apply text-cream font-sans font-bold leading-[1.05] tracking-[-0.035em];
+    font-size: clamp(2rem, 4vw, 3.75rem);
+  }
+
+  .h3 {
+    @apply text-cream font-sans font-semibold leading-[1.15] tracking-[-0.02em] text-xl;
+  }
+
+  .lead {
+    @apply text-cream-muted leading-relaxed;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+  }
+
+  .card {
+    @apply bg-navy-card border border-navy-border rounded-2xl p-7;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-green text-navy font-semibold text-sm tracking-tight transition-all duration-200 hover:bg-green/90 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-navy-border text-cream font-medium text-sm tracking-tight transition-all duration-200 hover:border-green/50 hover:text-green;
+  }
+
+  .stat-number {
+    @apply font-mono text-green font-bold leading-none tracking-[-0.04em];
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .tag {
+    @apply inline-block font-mono text-2xs text-muted border border-navy-border rounded-full px-3 py-1;
+  }
+
+  .section-divider {
+    @apply border-t border-navy-border;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A1628;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a3050;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00D084;
+}
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5A7399;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  text-align: left;
+  font-weight: 500;
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: rgba(247,245,240,0.75);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table td.highlight {
+  color: #00D084;
+  font-weight: 600;
+  font-family: var(--font-jetbrains), monospace;
+}
+
+.data-table td strong {
+  color: #F7F5F0;
+}
+
+/* Terminal log: rows are always visible; flash only (no opacity hide — avoids stuck-invisible bugs) */
+@keyframes terminal-row-flash {
+  from {
+    background-color: rgba(0, 208, 132, 0.09);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+.terminal-row {
+  animation: terminal-row-flash 0.55s ease-out;
+}
+
+.terminal-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-row {
+    animation: none;
+  }
+}
